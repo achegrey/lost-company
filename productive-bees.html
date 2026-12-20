@@ -84,3 +84,27 @@
   <aside class="side guide-nav"><nav class="panel guide-toc" aria-label="In this guide"><h2>In this guide</h2><a href="#getting-started">Getting started</a><a href="#types">Nests, hives and bee types</a><a href="#production">Making resources</a><a href="#breeding">Breeding resource bees</a><a href="#upgrades">Upgrades and genetics</a><a href="#quests">Beekeeping quest checklist</a><a href="#faq">Troubleshooting</a><a href="#references">References</a></nav><div class="panel"><h2>Mod details</h2><dl class="facts"><div><dt>Mod</dt><dd>Productive Bees</dd></div><div><dt>Version</dt><dd>12.6.0</dd></div><div><dt>Minecraft</dt><dd>1.20.1</dd></div></dl><p>For exact recipes, use the installed JEI and quest book.</p></div><a class="btn secondary" href="codex.html">Back to Codex</a></aside></div>
 </main>
 <footer class="footer"><div class="wrap"><div><p>The Lost Company: A Predictable Catastrophe</p><p>A private, community-run Minecraft adventure. Not affiliated with Mojang or Microsoft.</p></div><div class="footer-links"><a href="getting-started.html">Installation</a><a href="patch-notes.html">Release notes</a><a href="support.html">Help &amp; support</a></div></div></footer>
+<script>
+const beeImages={"hives":["https://media.forgecdn.net/attachments/291/513/2020-05-11_14.png","Bees and expanded hives"],"variants":["https://media.forgecdn.net/attachments/297/419/2020-06-13_21.png","Advanced beehive variants"],"nest":["https://media.forgecdn.net/attachments/297/451/2020-06-13_23.png","Dirt nest"],"combs":["https://media.forgecdn.net/attachments/292/790/2020-05-16_23.png","Resource combs and comb blocks"],"centrifuge":["https://media.forgecdn.net/attachments/295/966/2020-06-05_13.png","Centrifuge interface"],"genes":["https://media.forgecdn.net/attachments/301/618/2020-07-08_19.png","Extracting gene samples"]};
+document.querySelectorAll('[data-gallery]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const gallery=button.closest('.guide-gallery'), display=gallery.querySelector('.gallery-display');
+    const open=button.getAttribute('aria-expanded')==='true';
+    if(open){display.replaceChildren();display.hidden=true;button.setAttribute('aria-expanded','false');button.textContent='Show official pictures';return;}
+    const figures=[];
+    button.dataset.gallery.split(',').forEach(key=>{
+      const item=Object.prototype.hasOwnProperty.call(beeImages,key)?beeImages[key]:null;if(!item)return;
+      const figure=document.createElement('figure'),link=document.createElement('a'),img=document.createElement('img'),caption=document.createElement('figcaption');
+      link.href=item[0];link.target='_blank';link.rel='noopener noreferrer';
+      img.alt=item[1];img.referrerPolicy='no-referrer';img.loading='lazy';img.decoding='async';
+      img.addEventListener('error',()=>{img.remove();link.textContent='Open original image ↗';});
+      img.src=item[0];
+      caption.textContent=item[1]+' — original developer screenshot. Click to open full size.';
+      link.append(img);figure.append(link,caption);figures.push(figure);
+    });
+    display.replaceChildren(...figures);display.hidden=false;
+    button.setAttribute('aria-expanded','true');button.textContent='Hide official pictures';
+  });
+});
+</script>
+</body></html>
